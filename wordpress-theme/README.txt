@@ -1,32 +1,26 @@
 
-# Instituto Gas Petro - WordPress Theme
+# Instituto Gas Petro - WordPress Theme (Elementor Ready)
 
-This folder contains a generated WordPress theme based on the React application.
+Este tema foi atualizado para suportar melhor o Elementor e menus dinâmicos.
 
-## Installation Instructions
+## Correções Realizadas
 
-1.  **Download:** Download this entire `wordpress-theme` folder.
-2.  **Zip:** Compress the folder into a `.zip` file (e.g., `igp-theme.zip`).
-3.  **Upload:** Go to your WordPress Admin Panel -> Appearance -> Themes -> Add New -> Upload Theme.
-4.  **Activate:** Activate the theme.
+1.  **Menus Dinâmicos:** O cabeçalho (`header.php`) agora usa a função nativa de menus do WordPress (`wp_nav_menu`).
+    *   **Ação Necessária:** No painel do WordPress, vá em **Aparência > Menus**. Crie um novo menu, adicione suas páginas e marque a posição "Primary Menu" (Menu Principal). Isso resolverá o problema de links quebrados ou não atrelados.
 
-## Page Setup
+2.  **Suporte ao Elementor:**
+    *   Foi criado um novo modelo de página chamado **"Elementor Full Width"**.
+    *   **Como usar:** Ao criar uma página que você deseja editar com Elementor (ex: Home, Atuações), vá nas configurações da página (barra lateral direita) -> Atributos da Página -> Modelo e selecione **"Elementor Full Width"**.
+    *   Isso remove as margens e containers padrão do tema, permitindo que o Elementor controle 100% da largura e layout.
 
-To make the theme work like the React app, you need to create pages in WordPress and assign templates:
+3.  **Templates Estáticos (Legado):**
+    *   Os arquivos como `front-page.php`, `page-atuacoes.php` ainda existem e contêm o design "hardcoded" (fixo no código).
+    *   Se você selecionar o modelo "Home Page (Static)" ou "Atuações (Static)", verá o design original, mas **não conseguirá editar o texto/imagens pelo Elementor**.
+    *   **Recomendação:** Use o modelo "Elementor Full Width" e recrie as seções usando os widgets do Elementor para ter total controle.
 
-1.  **Home Page:**
-    *   Create a page named "Home".
-    *   In Page Attributes -> Template, select "Home Page".
-    *   Go to Settings -> Reading -> Your homepage displays -> A static page -> Select "Home".
+## Instalação
 
-2.  **Other Pages:**
-    *   Create a page named "Atuações" and select Template: "Atuações".
-    *   Create a page named "Serviços" and select Template: "Servicos".
-    *   Create a page named "Advocacy" and select Template: "Advocacy".
-    *   Create a page named "Contato" and select Template: "Contato".
-
-## Notes
-
-*   **Tailwind CSS:** This theme uses the Tailwind CSS CDN for simplicity, matching the prototype. For a production site, it is highly recommended to set up a proper build step to compile Tailwind CSS.
-*   **Icons:** Lucide Icons are loaded via script.
-*   **Images:** Images are currently linked to external URLs (Unsplash/Imgur). You may want to replace them with local media library images.
+1.  Baixe a pasta `wordpress-theme`.
+2.  Compacte em `.zip`.
+3.  Instale via Aparência > Temas > Adicionar Novo.
+4.  Configure o Menu em Aparência > Menus.

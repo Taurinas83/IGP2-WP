@@ -26,21 +26,23 @@
         <!-- Desktop Navigation -->
         <div class="hidden lg:flex items-center gap-8">
             <?php
-            wp_nav_menu(array(
-                'theme_location' => 'primary',
-                'container' => false,
-                'menu_class' => 'flex items-center gap-8',
-                'items_wrap' => '<ul class="%2$s">%3$s</ul>',
-                'fallback_cb' => false,
-                'walker' => new Walker_Nav_Menu(), // You might need a custom walker for Tailwind classes
-            ));
+            if (has_nav_menu('primary')) {
+                wp_nav_menu(array(
+                    'theme_location' => 'primary',
+                    'container' => false,
+                    'menu_class' => 'flex items-center gap-8',
+                    'items_wrap' => '<ul class="%2$s">%3$s</ul>',
+                    'walker' => new IGP_Tailwind_Walker(),
+                ));
+            } else {
+                // Fallback if no menu is assigned
+                echo '<a href="' . home_url('/') . '" class="text-sm font-bold uppercase tracking-wide text-gray-600 hover:text-igp-green">Home</a>';
+                echo '<a href="' . home_url('/atuacoes') . '" class="text-sm font-bold uppercase tracking-wide text-gray-600 hover:text-igp-green">Atuações</a>';
+                echo '<a href="' . home_url('/servicos') . '" class="text-sm font-bold uppercase tracking-wide text-gray-600 hover:text-igp-green">Serviços</a>';
+                echo '<a href="' . home_url('/advocacy') . '" class="text-sm font-bold uppercase tracking-wide text-gray-600 hover:text-igp-green">Advocacy</a>';
+                echo '<a href="' . home_url('/contato') . '" class="text-sm font-bold uppercase tracking-wide text-gray-600 hover:text-igp-green">Contato</a>';
+            }
             ?>
-            <!-- Hardcoded for demo structure if menu not set -->
-            <a href="<?php echo home_url('/'); ?>" class="text-sm font-bold uppercase tracking-wide text-gray-600 hover:text-igp-green">Home</a>
-            <a href="<?php echo home_url('/atuacoes'); ?>" class="text-sm font-bold uppercase tracking-wide text-gray-600 hover:text-igp-green">Atuações</a>
-            <a href="<?php echo home_url('/servicos'); ?>" class="text-sm font-bold uppercase tracking-wide text-gray-600 hover:text-igp-green">Serviços (GIE)</a>
-            <a href="<?php echo home_url('/advocacy'); ?>" class="text-sm font-bold uppercase tracking-wide text-gray-600 hover:text-igp-green">Advocacy</a>
-            <a href="<?php echo home_url('/contato'); ?>" class="text-sm font-bold uppercase tracking-wide text-gray-600 hover:text-igp-green">Contato</a>
         </div>
 
         <!-- CTA Button -->
@@ -50,19 +52,32 @@
             </a>
         </div>
 
-        <!-- Mobile Menu Button (Simplified for PHP) -->
+        <!-- Mobile Menu Button -->
         <button class="lg:hidden text-igp-blue focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
             <i data-lucide="menu" class="w-8 h-8"></i>
         </button>
     </div>
 
     <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100">
+    <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100 animate-fade-in-down">
         <div class="flex flex-col p-4 space-y-4">
-            <a href="<?php echo home_url('/'); ?>" class="flex items-center justify-between text-lg font-bold text-igp-blue border-b border-gray-100 pb-2">Home</a>
-            <a href="<?php echo home_url('/atuacoes'); ?>" class="flex items-center justify-between text-lg font-bold text-igp-blue border-b border-gray-100 pb-2">Atuações</a>
-            <a href="<?php echo home_url('/servicos'); ?>" class="flex items-center justify-between text-lg font-bold text-igp-blue border-b border-gray-100 pb-2">Serviços</a>
-            <a href="<?php echo home_url('/advocacy'); ?>" class="flex items-center justify-between text-lg font-bold text-igp-blue border-b border-gray-100 pb-2">Advocacy</a>
+            <?php
+            if (has_nav_menu('primary')) {
+                wp_nav_menu(array(
+                    'theme_location' => 'primary',
+                    'container' => false,
+                    'items_wrap' => '%3$s',
+                    'walker' => new IGP_Tailwind_Walker(), // Reusing walker for simplicity, though styling might need tweaks for mobile
+                ));
+            } else {
+                ?>
+                <a href="<?php echo home_url('/'); ?>" class="flex items-center justify-between text-lg font-bold text-igp-blue border-b border-gray-100 pb-2">Home</a>
+                <a href="<?php echo home_url('/atuacoes'); ?>" class="flex items-center justify-between text-lg font-bold text-igp-blue border-b border-gray-100 pb-2">Atuações</a>
+                <a href="<?php echo home_url('/servicos'); ?>" class="flex items-center justify-between text-lg font-bold text-igp-blue border-b border-gray-100 pb-2">Serviços</a>
+                <a href="<?php echo home_url('/advocacy'); ?>" class="flex items-center justify-between text-lg font-bold text-igp-blue border-b border-gray-100 pb-2">Advocacy</a>
+                <?php
+            }
+            ?>
             <a href="<?php echo home_url('/contato'); ?>" class="bg-igp-yellow text-igp-blue font-bold py-3 text-center rounded-full mt-4">Fale Conosco</a>
         </div>
     </div>
